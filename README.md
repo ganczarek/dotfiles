@@ -1,24 +1,20 @@
 # Dotfiles
 
-This is a set of configuration files and scripts I use to customize my Linux and OS X systems.
-
-I have migrated most of the configuration to Nix's [Home Manager](https://github.com/nix-community/home-manager) though
-I don't use NixOS. Time will tell if I regret that decision.
+This is a set of configuration files and scripts I use to customize my Linux systems.
 
 # How to use
-
-You should perhaps use this repository as a reference, rather than applying
-all changes to your system directly, but here's what I do.
 
 ## Installation
 
 ```bash
-git clone https://github.com/ganczarek/dotfiles ~/.dotfiles
-cd ~/.dotfiles
-sh install_arch.sh
+sudo pacman -S chezmoi
+chezmoi init ganczarek --source ~/.dotfiles
 ```
 
-Installation script rarely needs re-running as most configuration is handled by Home Manager.
+```bash
+yay -S aconfmgr
+aconfmgr apply
+```
 
 ## Home Manager
 
