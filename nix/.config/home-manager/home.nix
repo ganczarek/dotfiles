@@ -37,7 +37,6 @@
   };
 
   imports = [
-    ./alacritty.nix
     ./arandr.nix
     ./git.nix
     ./tig.nix
