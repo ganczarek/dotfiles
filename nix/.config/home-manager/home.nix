@@ -44,7 +44,6 @@
     ./github-cli.nix
     ./gpg.nix
     ./ssh.nix
-    ./i3/i3.nix
 #    ./keepassxc.nix
     ./neovim.nix
     ./zsh/zsh.nix
