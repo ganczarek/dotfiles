@@ -46,7 +46,6 @@
 #    ./keepassxc.nix
     ./neovim.nix
     ./zsh/zsh.nix
-    ./wacom/wacom.nix
 #    ./systemd.nix
   ];
 
