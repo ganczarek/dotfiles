@@ -92,7 +92,6 @@ configure_tongfang() {
 ARCH_PACKAGES=(
     # pre-config dependencies
     nix
-    stow
 
     # terminal and shell
     zsh
@@ -139,7 +138,6 @@ AUR_PACKAGES=(
 sudo pacman -Sy --needed --noconfirm "${ARCH_PACKAGES[@]}"
 yay -Sy --needed "${AUR_PACKAGES[@]}"
 
-stow --target="$HOME" nix
 configure_nix
 install_lorri
 # configure_nvidia
