@@ -1,0 +1,41 @@
+typeset -U path cdpath fpath manpath
+for profile in ${(z)NIX_PROFILES}; do
+  fpath+=($profile/share/zsh/site-functions $profile/share/zsh/$ZSH_VERSION/functions $profile/share/zsh/vendor-completions)
+done
+
+autoload -U compinit && compinit
+# History options should be set in .zshrc and after oh-my-zsh sourcing.
+# See https://github.com/nix-community/home-manager/issues/177.
+HISTSIZE="10000000"
+SAVEHIST="10000000"
+
+HISTFILE="$ZDOTDIR/.zsh_history"
+[[ -d ${HISTFILE:h} ]] || mkdir -p "${HISTFILE:h}"
+
+# Set shell options
+set_opts=(
+  HIST_FCNTL_LOCK
+  EXTENDED_HISTORY
+  HIST_IGNORE_DUPS
+  HIST_IGNORE_SPACE
+  SHARE_HISTORY
+  NO_APPEND_HISTORY
+  NO_HIST_EXPIRE_DUPS_FIRST
+  NO_HIST_FIND_NO_DUPS
+  NO_HIST_IGNORE_ALL_DUPS
+  NO_HIST_SAVE_NO_DUPS
+)
+for opt in "${set_opts[@]}"; do
+  setopt "$opt"
+done
+unset opt set_opts
+
+# some installation scripts assume that bash is being used and modify only .bash_profile
+[ -f ~/.bash_profile ] && source ~/.bash_profile
+
+# local configuration
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+for file in $XDG_CONFIG_HOME/zsh/zsh.d/*; do source $file; done
+
+setopt hist_reduce_blanks # Remove superfluous blanks before recording entry.

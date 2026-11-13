@@ -44,7 +44,6 @@
     ./gpg.nix
     ./ssh.nix
 #    ./keepassxc.nix
-    ./zsh/zsh.nix
 #    ./systemd.nix
   ];
 

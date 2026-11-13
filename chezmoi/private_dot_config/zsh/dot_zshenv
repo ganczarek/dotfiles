@@ -1,0 +1,18 @@
+export GNUPGHOME="$HOME/.config/gnupg"
+export GPG_TTY=$TTY
+
+export ZDOTDIR="/home/rafal/.config/zsh"
+
+export XDG_BIN_HOME="$HOME/.local/bin"
+export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+
+export EDITOR="nvim"
+export PATH="$HOME/.local/bin:$PATH"
+export NIX_PATH="$HOME/.nix-defexpr/channels${NIX_PATH:+:$NIX_PATH}"
+
+export LANG="en_GB.UTF-8"
+# https://nixos.wiki/wiki/Locales
+export LOCALE_ARCHIVE=/usr/lib/locale/locale-archive
