@@ -8,3 +8,9 @@ vim.g.loaded_python3_provider = 0
 vim.opt.spelllang = { "en_gb", "pl" }
 vim.opt.spellsuggest = "best,9"
 vim.opt.spell = true
+
+-- Copilot
+vim.g.copilot_filetypes = {
+  gitcommit = true,
+  markdown = true,
+}

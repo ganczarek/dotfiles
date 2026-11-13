@@ -2,3 +2,16 @@
 .config/zsh/.zsh_history
 
 ~/.config/age/dotfiles-yk5c.txt
+
+# gnupg state must never be managed
+.config/gnupg/*
+!.config/gnupg/gpg-agent.conf
+!.config/gnupg/gpg.conf
+
+# autorandr: ignore machine-specific display profiles
+.config/autorandr/*
+!.config/autorandr/postswitch.d
+
+# ssh: manage only config
+.ssh/*
+!.ssh/config

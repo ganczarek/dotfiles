@@ -1,0 +1,17 @@
+[Unit]
+Description=lorri build daemon
+Requires=lorri.socket
+After=lorri.socket
+RefuseManualStart=true
+
+[Service]
+ExecStart=%h/.nix-profile/bin/lorri daemon
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%t
+ReadWritePaths=%C/lorri
+ReadWritePaths=%C/nix
+CacheDirectory=lorri
+Restart=on-failure
+Environment=PATH=%h/.nix-profile/bin:/usr/bin

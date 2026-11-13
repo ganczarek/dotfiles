@@ -1,0 +1,100 @@
+[alias]
+	# git change-commits GIT_COMMITTER_NAME "old name" "new name"
+	#change-commits = "!f() { VAR=$1; OLD=$2; NEW=$3; shift 3; git filter-branch --env-filter \"if [ \\"$echo $VAR\\" = \\"$OLD\\" ]; then export $VAR=\\"$NEW\\"; fi\" $@; }; f" ];
+	hub-pr = "!sh -c 'hub pull-request $0 $@'"
+	logv = "log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all"
+	lol = "log --graph --decorate --pretty=oneline --abbrev-commit --all"
+	permission-reset = "!git diff -p -R --no-color | grep -E \"^(diff|(old|new) mode)\" --color=never | git apply"
+	# Recreate the last commit using the previous commit message (useful if a commit failed to be created)
+	recommit = "!git commit -c .git/COMMIT_EDITMSG"
+	stash-pr = "!sh -c 'stash pull-request $0 $@'"
+
+[commit]
+	# https://help.github.com/articles/signing-commits-using-gpg/
+	gpgSign = true
+	verbose = true
+
+[core]
+	# Consider changing, if you are on Windows
+	# See https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration for more info
+	autocrlf = "input"
+	editor = "nvim"
+	excludesfile = "/home/rafal/.config/git/ignore"
+	# Prevent showing files whose names contain non-ASCII symbols as unversioned.
+	# http://michael-kuehnel.de/git/2014/11/21/git-mac-osx-and-german-umlaute.html
+	precomposeunicode = false
+	# Make `git rebase` safer on macOS
+	# More info: <http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/>
+	trustctime = false
+	# Treat spaces before tabs and all kinds of trailing whitespace as an error
+	# [default] trailing-space: looks for spaces at the end of a line
+	# [default] space-before-tab: looks for spaces before tabs at the beginning of a line
+	whitespace = "space-before-tab,-indent-with-non-tab,trailing-space"
+
+[diff]
+	algorithm = "histogram"
+	external = "difft"
+	# Detect copies as well as renames
+	renames = "copies"
+
+[diff "bin"]
+	# Use `hexdump` to diff binary files
+	textconv = "hexdump -v -C"
+
+[fetch]
+	fsckObjects = true
+
+[gpg]
+	format = "openpgp"
+
+[gpg "openpgp"]
+	program = "/usr/bin/gpg2"
+
+[help]
+	# Automatically correct and execute mistyped commands
+	autocorrect = 1
+
+[init]
+	defaultBranch = "main"
+
+[log]
+	date = "iso"
+
+[merge]
+	conflictStyle = "zdiff3"
+	tool = "meld"
+
+[mergetool "idea"]
+	cmd = "/usr/local/bin/idea merge $(cd $(dirname \"$LOCAL\") && pwd)/$(basename \"$LOCAL\") $(cd $(dirname \"$REMOTE\") && pwd)/$(basename \"$REMOTE\") $(cd $(dirname \"$BASE\") && pwd)/$(basename \"$BASE\") $(cd $(dirname \"$MERGED\") && pwd)/$(basename \"$MERGED\")"
+	trueExitCode = true
+
+[pull]
+	rebase = false
+
+[push]
+    # always push the local branch to a remote branch with the same name
+	default = "current"
+
+[rebase]
+	# automatically squash all fixup commits during rebase
+	autoSquash = true
+
+[receive]
+	fsckObjects = true
+
+[tag]
+	gpgSign = true
+
+[transfer]
+	fsckObjects = true
+
+[user]
+	email = "16733667+ganczarek@users.noreply.github.com"
+	name = "Rafal Ganczarek"
+	signingKey = "FB028A23305D6A65"
+
+[include]
+	path = "/home/rafal/.config/git/config.local"
+
+[includeIf "gitdir:~/workspace/jlp/"]
+	path = "~/workspace/jlp/.gitconfig"

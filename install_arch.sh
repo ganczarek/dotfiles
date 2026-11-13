@@ -24,12 +24,9 @@ configure_nix() {
     nix-channel --update
 }
 
-install_home_manager() {
-    nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-    nix-channel --update
-    # NIX_PATH is needed to install home-manager before we configure shell with all env variables
-    export NIX_PATH=$HOME/.nix-defexpr/channels:/nix/var/nix/profiles/per-user/root/channels${NIX_PATH:+:$NIX_PATH}
-    nix-shell '<home-manager>' -A install
+install_lorri() {
+    # lorri is not in the Arch repos, install it from nixpkgs
+    nix-env -iA nixpkgs.lorri
 }
 
 # From oh-my-zsh installation script
@@ -144,10 +141,9 @@ yay -Sy --needed "${AUR_PACKAGES[@]}"
 
 stow --target="$HOME" nix
 configure_nix
+install_lorri
 # configure_nvidia
 # configure_etc
 # configure_tongfang
 install_zinit
 change_shell_to_zsh_if_not_already_changed
-install_home_manager
-home-manager switch
