@@ -90,49 +90,20 @@ configure_tongfang() {
 }
 
 ARCH_PACKAGES=(
-    # pre-config dependencies
-    nix
-
     # terminal and shell
-    zsh
-    eza
-    fzf
-    fasd
-    htop
-    alacritty
-    tig
-    difftastic
-    github-cli
     glab
-    direnv
-    neovim
 
     libfido2
     yubikey-manager
     jre-openjdk
     obsidian
-    autorandr
 
-    xf86-input-wacom
-
-    docker
-    docker-compose
-
-    # i3 Window Manager
-    i3-wm
-    i3blocks
-    i3lock
-    i3status
     autotiling-rs
-    feh
-    xclip
-    scrot
     # needed for correct display locking (systemd-logind -> light-locker -> screen locker (e.g. i3lock))
     light-locker
 )
 
 AUR_PACKAGES=(
-    # jetbrains-toolbox
 )
 
 sudo pacman -Sy --needed --noconfirm "${ARCH_PACKAGES[@]}"
