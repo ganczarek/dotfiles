@@ -21,6 +21,8 @@ CopyFile /etc/bluetooth/main.conf
 SystemdEnable bluez /usr/lib/systemd/system/bluetooth.service
 
 AddPackage tailscale # A mesh VPN that makes it easy to connect your devices, wherever they are.
+CopyFile /etc/default/tailscaled
+CopyFile /etc/NetworkManager/conf.d/99-tailscale.conf
 CreateLink /etc/systemd/system/multi-user.target.wants/tailscaled.service /usr/lib/systemd/system/tailscaled.service
 
 AddPackage docker # Pack, ship and run any application as a lightweight container
