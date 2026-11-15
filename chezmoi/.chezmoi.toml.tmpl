@@ -1,1 +1,16 @@
 sourceDir = {{ .chezmoi.workingTree | quote }}
+encryption = "age"
+
+[age]
+    useBuiltin = false
+    command = "age"
+    identities = [
+        "{{ .chezmoi.homeDir }}/.config/age/dotfiles-yk5c.txt",
+        {{- if stat (joinPath .chezmoi.homeDir ".config/age/dotfiles-recovery.txt") }}
+            "{{ .chezmoi.sourceDir }}/.config/age/dotfiles-recovery.txt",
+        {{- end }}
+    ]
+    recipients = [
+        "age1yubikey1qvzpvu06spgg835m37x59tq0ryutvftgc23vq4wgjke5fca9kw6ag0lhsev", # YubiKey 5C
+        "age1h28waphyu8jhzlr8nd690newys085d3qy9cawx458836272wuplq6te3sp", # Recovery
+    ]

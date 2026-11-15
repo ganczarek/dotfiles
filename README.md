@@ -7,7 +7,9 @@ This is a set of configuration files and scripts I use to customize my Linux sys
 ## Installation
 
 ```bash
-sudo pacman -S chezmoi
+sudo pacman -S chezmoi age age-plugin-yubikey
+mkdir -p ~/.config/age
+age-plugin-yubikey --identity > ~/.config/age/dotfiles-yk5c.txt
 chezmoi init ganczarek --source ~/.dotfiles
 ```
 
