@@ -31,6 +31,8 @@ AddPackage docker-compose # Fast, isolated development environments using Docker
 CopyFile /etc/firewalld/policies/docker-forwarding.xml
 CopyFile /etc/firewalld/zones/docker.xml
 
+# Setup logging with a fingerprint
+AddPackage fprintd # D-Bus service to access fingerprint readers
 CopyFile /etc/pam.d/lightdm
 CopyFile /etc/pam.d/sudo
 CopyFile /etc/pam.d/su
