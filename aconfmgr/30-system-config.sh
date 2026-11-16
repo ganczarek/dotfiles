@@ -30,3 +30,9 @@ AddPackage docker-buildx # Docker CLI plugin for extended build capabilities wit
 AddPackage docker-compose # Fast, isolated development environments using Docker
 CopyFile /etc/firewalld/policies/docker-forwarding.xml
 CopyFile /etc/firewalld/zones/docker.xml
+
+CopyFile /etc/pam.d/lightdm
+CopyFile /etc/pam.d/sudo
+CopyFile /etc/pam.d/su
+CopyFile /etc/pam.d/su-l
+CopyFile /etc/pam.d/polkit-1
