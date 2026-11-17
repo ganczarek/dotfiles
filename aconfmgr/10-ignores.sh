@@ -1,7 +1,7 @@
 IgnorePath '/boot/*'
 IgnorePath '/crypto_keyfile.bin'
 IgnorePath '/etc/.*'
-IgnorePath '/etc/NetworkManager/*'
+IgnorePathsExcept '/etc/NetworkManager' "conf.d/*"
 IgnorePath '/etc/X11/xorg.conf.d/00-keyboard.conf'
 IgnorePath '/etc/adjtime'
 IgnorePath '/etc/audisp'
