@@ -1,7 +1,7 @@
 export GNUPGHOME="$HOME/.config/gnupg"
 export GPG_TTY=$TTY
 
-export ZDOTDIR="/home/rafal/.config/zsh"
+export ZDOTDIR="$HOME/.config/zsh"
 
 export XDG_BIN_HOME="$HOME/.local/bin"
 export XDG_CACHE_HOME="$HOME/.cache"
