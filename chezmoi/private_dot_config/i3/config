@@ -153,12 +153,15 @@ bindsym $mod+r mode "resize"
 ######################################
 
 # start a terminal
-bindsym $mod+Return       exec --no-startup-id alacritty
-bindsym $mod+Shift+Return exec --no-startup-id alacritty --class floating
+exec --no-startup-id kitty --single-instance --instance-group tiled --start-as=hidden
+exec --no-startup-id kitty --single-instance --instance-group floating --class floating --start-as=hidden
+
+bindsym $mod+Return       exec --no-startup-id kitty --single-instance --instance-group tiled
+bindsym $mod+Shift+Return exec --no-startup-id kitty --single-instance --instance-group floating --class floating
 
 # enable startup in float from exec by setting the x11 class to floating
 # many apps support '--class floating' for setting the x11 class (the instance get renamed)
-for_window [instance="floating"] floating enabled
+for_window [instance="floating"] floating enable, resize set 65 ppt 60 ppt, move position center
 
 # kill focused window
 bindsym $mod+Shift+q kill
