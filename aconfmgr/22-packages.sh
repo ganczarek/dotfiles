@@ -21,3 +21,4 @@ AddPackage zsh # A very advanced and programmable command interpreter (shell) fo
 AddPackage xclip # Command line interface to the X11 clipboard
 AddPackage htop # Interactive process viewer
 AddPackage kitty # A modern, hackable, featureful, OpenGL-based terminal emulator
+AddPackage gnome-keyring # Stores passwords and encryption keys
