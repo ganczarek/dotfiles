@@ -3,7 +3,7 @@
 ---- MONITORS ----
 ------------------
 
--- TODO: Is ~/.screenlayout/monitor.sh  needed?
+-- TODO: Is ~/.screenlayout/monitor.sh needed?
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
     output   = "",
@@ -53,10 +53,6 @@ end)
 -------------------------------
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
-
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
-hl.env("XCURSOR_THEME", "Qogir-Dark")
 
 -- Toolkit backends
 hl.env("GDK_BACKEND", "wayland,x11,*")
@@ -442,3 +438,10 @@ hl.window_rule({ name = "float-blueman",     match = { class = "^(blueman-manage
 hl.window_rule({ name = "float-pamac",       match = { class = "^Pamac-manager$" },        float = true })
 hl.window_rule({ name = "float-xsane",       match = { class = "^Xsane$" },                float = true })
 hl.window_rule({ name = "float-dialogs",     match = { title = "^(About|Preferences|.* Preferences|page-info|pop-up|task_dialog|toolbox|webconsole)$" }, float = true })
+
+-- Allows to fullscreen VSCode without blackouts
+hl.window_rule({
+  name = "vscode-no-auto-hdr",
+  match = { class = "^com\\.microsoft\\.VSCode$" },
+  no_auto_hdr = true,
+})
