@@ -17,3 +17,4 @@
 !.ssh/config
 
 .config/kitty/themes/Matugen.conf
+.config/waybar/matugen-colors.css
