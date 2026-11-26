@@ -31,3 +31,5 @@ AddPackage ttf-nerd-fonts-symbols # High number of extra glyphs from popular 'ic
 AddPackage nwg-displays # Output management utility for sway and Hyprland Wayland compositors
 AddPackage wl-clip-persist # Keep Wayland clipboard even after programs close
 AddPackage swappy # A Wayland native snapshot editing tool
+
+AddPackage matugen # A material you color generation tool

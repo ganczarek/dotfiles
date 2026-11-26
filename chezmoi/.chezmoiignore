@@ -15,3 +15,5 @@
 # ssh: manage only config
 .ssh/*
 !.ssh/config
+
+.config/kitty/themes/Matugen.conf
