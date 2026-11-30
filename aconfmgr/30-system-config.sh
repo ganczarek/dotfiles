@@ -38,3 +38,12 @@ CopyFile /etc/pam.d/sudo
 CopyFile /etc/pam.d/su
 CopyFile /etc/pam.d/su-l
 CopyFile /etc/pam.d/polkit-1
+
+# AppArmor and Audit
+AddPackage apparmor # Mandatory Access Control (MAC) using Linux Security Module (LSM)
+AddPackage python-notify2 # Python interface to DBus notifications
+AddPackage tk # A windowing toolkit for use with tcl
+CopyFile /etc/apparmor/parser.conf
+CopyFile /etc/default/grub.bak
+CopyFile /etc/default/grub
+CopyFile /etc/tmpfiles.d/audit.conf

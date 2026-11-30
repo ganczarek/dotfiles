@@ -45,6 +45,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("dunst")
     hl.exec_cmd("wl-paste --watch cliphist store")
+    hl.exec_cmd("sh -c 'pgrep -u \"$USER\" -x aa-notify >/dev/null || exec aa-notify --poll --wait 10 --file /var/log/audit/audit.log'")
 end)
 
 
