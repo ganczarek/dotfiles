@@ -1,249 +1,154 @@
-@import "matugen-colors.css";
+/* ~/.config/waybar/style.css
+   Minimal floating "drop" bar. Colours come from matugen-colors.css.
 
-/*------------Global Properties-----------------*/
+   Styling is structural, so adding/removing modules needs NO edits here:
+     .modules-{left,center,right} > widget > *              -> a top-level module (a drop)
+     ... > widget > * > widget > *                          -> a module nested in a group (flat)
+   `widget` is Waybar's per-module GtkEventBox; grouped modules sit one level deeper. */
+
+@import url('./matugen-colors.css');
+
 * {
-    border: none;
-    border-radius: 0px;
-    font-family: GeistMono Nerd Font Propo;
-    font-size: 12px;
+    font-family: "JetBrainsMono Nerd Font", "Noto Sans Symbols2", sans-serif;
+    font-size: 13px;
     min-height: 0;
+    border: none;
 }
 
-/*------------Window--------------------*/
-#window{
-    background: @surface;
-    padding-left: 15px;
-    padding-right: 15px;
-    border-radius: 16px;
-    margin-top: 5px;
-    margin-bottom: 5px;
-    font-weight: normal;
-    font-style: normal;
-}
-
-/*----------Waybar Window------------*/
 window#waybar {
-    background: @surface-alpha;
-}
-
-/*-----------Tooltip--------------*/
-tooltip {
-  background: @surface;
-  border: 2px solid @tertiary;
-  border-radius: 12px;
-}
-tooltip label {
-  color: @on_surface;
-  padding: 6px;
-}
-
-/*---------Workspaces-----------------*/
-#workspaces {
-    background: @surface;
-    margin: 5px 5px;
-    padding: 8px 5px;
-    border-radius: 16px;
+    background: transparent;
     color: @on_surface;
 }
-#workspaces button {
-    font-weight: bold;
-    padding: 0px 5px;
-    margin: 0px 3px;
-    border-radius: 16px;
-    color: transparent;
-    background: @surface_container_highest;
-    transition: all 0.3s ease-in-out;
+
+/* Any top-level module is its own translucent "drop" */
+.modules-left > widget > *,
+.modules-center > widget > *,
+.modules-right > widget > * {
+    background: alpha(@surface_container, 0.55);
+    color: @on_surface;
+    border-radius: 999px;
+    padding: 0 12px;
+    margin: 6px 4px;
 }
 
-#workspaces button.active {
-    font-weight: bold;
-    background-color: @primary;
-    color: @scrim;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
-    transition: all 0.3s ease-in-out;
+/* Modules packed inside a group share the group's single drop */
+.modules-left > widget > * > widget > *,
+.modules-center > widget > * > widget > *,
+.modules-right > widget > * > widget > * {
+    background: transparent;
+    color: @on_surface;
+    border-radius: 999px;
+    padding: 0 7px;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Collapse a top-level module (or a whole empty group) */
+.modules-left > widget > *.empty,
+.modules-center > widget > *.empty,
+.modules-right > widget > *.empty {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+}
+
+/* Hover highlight */
+.modules-left > widget > *:hover,
+.modules-center > widget > *:hover,
+.modules-right > widget > *:hover,
+.modules-left > widget > * > widget > *:hover,
+.modules-center > widget > * > widget > *:hover,
+.modules-right > widget > * > widget > *:hover {
+    background: alpha(@surface_container_highest, 0.8);
+    color: @primary;
+}
+
+/* Workspaces need a little less padding than plain modules */
+#workspaces {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    all: unset;
+    padding: 0 6px;
+    margin: 0 1px;
+    color: alpha(@on_surface, 0.35);
+    border-radius: 999px;
 }
 
 #workspaces button:hover {
-    font-weight: bold;
-    background-color: @tertiary;
-    color: @scrim;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
+    color: @on_surface;
+}
+
+#workspaces button.active {
+    color: @primary;
+    background: alpha(@primary, 0.15);
 }
 
 #workspaces button.urgent {
-    font-weight: bold;
-    background-color: @error;
-    color: @scrim;
-    border-radius: 16px;
-    min-width: 50px;
-    background-size: 400% 400%;
-    transition: all 0.3s ease-in-out;
-}
-
-
-/*-----------SwayNC & Weather------------*/
-#custom-swaync, #custom-weather {
-    font-weight: bold;
-    background: @surface;
-    margin: 5px; 
-    padding: 8px 16px;
-    color: @on_surface;
-}
-#custom-weather {
-    border-radius: 24px 10px 24px 10px;
-}
-#custom-swaync {
-    border-radius: 10px 24px 10px 24px;
-}
-
-/*---------------Tray, Clock, Playerctl, Battery, Cpu, Temperature, Colorpicker, Memory, Idle_inhibitor----------------------*/
-#tray, #pulseaudio, #network, #battery, #cpu, #temperature, #custom-colorpicker, #memory, #custom-pacman, #idle_inhibitor,
-#custom-playerctl.backward, #custom-playerctl.play, #custom-playerctl.foward{
-    background: @surface;
-    font-weight: bold;
-    margin: 5px 0px;
-}
-#tray, #pulseaudio, #network, #battery{
-    color: @on_surface;
-    border-radius: 10px 24px 10px 24px;
-    padding: 0 20px;
-    margin-left: 7px;
-}
-#clock {
-    color: @on_surface;
-    background: @surface;
-    border-radius: 0px 0px 0px 40px;
-    padding: 10px 10px 15px 25px;
-    margin-left: 7px;
-    font-weight: bold;
-    font-size: 14px;
-}
-
-#tray menu * {
-    padding: 0px 5px;
-    transition: all .3s ease; 
-}
-
-#tray menu separator {
-    padding: 0px 5px;
-    transition: all .3s ease; 
-}
-
-
-/*-----------Playerctl-------------------*/
-#custom-playerctl.backward, #custom-playerctl.play, #custom-playerctl.foward {
-    background: @surface;
-    font-size: 22px;
-}
-#custom-playerctl.backward:hover, #custom-playerctl.play:hover, #custom-playerctl.foward:hover{
-    color: @on_surface;
-}
-#custom-playerctl.backward {
-    color: @tertiary;
-    border-radius: 24px 0px 0px 10px;
-    padding-left: 16px;
-    margin-left: 7px;
-}
-#custom-playerctl.play {
-    color: @on_primary_fixed_variant;
-    padding: 0 5px;
-}
-#custom-playerctl.foward {
-    color: @tertiary;
-    border-radius: 0px 10px 24px 0px;
-    padding-right: 12px;
-    margin-right: 7px
-}
-#custom-playerlabel {
-    background: @surface;
-    color: @on_surface;
-    padding: 0 20px;
-    border-radius: 24px 10px 24px 10px;
-    margin: 5px 0;
-    font-weight: bold;
-}
-
-/*-----------Group--------------*/
-#group-utility {
-    padding: 0px 5px;
-    transition: all .3s ease; 
-}
-
-
-
-/*-------------Launcher--------------*/
-#custom-launcher {
-    color: @on_tertiary_container;
-    background: @surface;
-    margin: 0px 5px 0px 0px;
-    padding: 0px 35px 0px 15px;
-    border-radius: 0px 0px 40px 0px;
-    font-size: 28px;
-}
-
-/*--------------Cpu, Termperature, Colorpicker, Memory, Idle_inhibitor----------------*/
-#custom-colorpicker, #cpu, #temperature, #memory, #custom-pacman,#idle_inhibitor {
-    background: @surface;
-    font-size: 16px;
-}
-
-#cpu {
-    color: @tertiary;
-}
-
-#memory {
-    color: @primary;
-}
-
-#temperature {
-    color: @tertiary;
-}
-
-#custom-pacman {
-    color: @primary;
-}
-
-#idle_inhibitor {
-    color: @on_surface;
-}
-
-#idle_inhibitor.activated {
     color: @error;
 }
 
-#cpu {
+/* Module states (only needed for modules that expose these states) */
+#battery.charging,
+#battery.plugged {
     color: @tertiary;
-    border-radius: 24px 0px 0px 10px;
-    padding-left: 16px;
-    padding-right: 7px;
-    margin-left: 7px;
 }
 
-#temperature, #memory, #custom-pacman, #idle_inhibitor {
-    padding-left: 7px;
-    padding-right: 7px;
+#battery.warning:not(.charging) {
+    color: @secondary;
 }
 
-#custom-colorpicker {
-    color: @tertiary;
-    border-radius: 0px 10px 24px 0px;
-    padding-right: 12px;
-    padding-left: 7px;
-    margin-right: 7px
+#battery.critical:not(.charging) {
+    color: @error;
+    animation: blink 1s linear infinite alternate;
 }
 
-/*---------------Expand---------------*/
-#custom-expand {
-    background: transparent;
-    color: @on_surface;
-    margin: 1px;
-    font-size: 22px;
+#network.disconnected {
+    color: @error;
 }
 
-#custom-expand:hover {
+#pulseaudio.muted {
+    color: @error;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+    color: alpha(@on_surface, 0.35);
+}
+
+#bluetooth.connected {
     color: @primary;
+}
+
+@keyframes blink {
+    to {
+        color: @on_surface;
+    }
+}
+
+/* Tray */
+#tray {
+    padding: 0 10px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+/* Tooltip */
+tooltip {
+    background: @surface_container_high;
+    color: @on_surface;
+    border: 1px solid @outline_variant;
+    border-radius: 12px;
+    padding: 8px 12px;
+}
+
+tooltip label {
+    color: @on_surface;
 }

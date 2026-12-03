@@ -436,6 +436,8 @@ hl.window_rule({ name = "float-qt6ct",       match = { class = "^(qt6ct|qt5ct)$"
 hl.window_rule({ name = "float-galculator",  match = { class = "^(Galculator|galculator)$" }, float = true })
 hl.window_rule({ name = "float-yad",         match = { class = "^(Yad|yad)$" },            float = true })
 hl.window_rule({ name = "float-blueman",     match = { class = "^(blueman-manager|Blueberry.py|Bluetooth-sendto)$" }, float = true })
+hl.window_rule({ name = "float-bluetui",     match = { class = "^bluetui$" },              float = true, center = true })
+hl.window_rule({ name = "float-nmtui",       match = { class = "^nmtui$" },                float = true, center = true })
 hl.window_rule({ name = "float-pamac",       match = { class = "^Pamac-manager$" },        float = true })
 hl.window_rule({ name = "float-xsane",       match = { class = "^Xsane$" },                float = true })
 hl.window_rule({ name = "float-dialogs",     match = { title = "^(About|Preferences|.* Preferences|page-info|pop-up|task_dialog|toolbox|webconsole)$" }, float = true })
