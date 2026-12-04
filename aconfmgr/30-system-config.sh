@@ -51,3 +51,5 @@ CopyFile /etc/tmpfiles.d/audit.conf
 AddPackage ttf-hack-nerd # Patched font Hack from nerd fonts library
 AddPackage ttf-inconsolata-nerd # Patched font Inconsolata from nerd fonts library
 AddPackage ttf-jetbrains-mono-nerd # Patched font JetBrains Mono from nerd fonts library
+
+AddPackage grub-theme-vimix # A blur theme for grub
