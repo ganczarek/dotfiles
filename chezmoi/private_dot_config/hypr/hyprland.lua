@@ -361,7 +361,7 @@ end
 hl.bind(mainMod .. " + Tab",         hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + CTRL + Tab",  hl.dsp.focus({ last = true }))
-hl.bind(mainMod .. " + SHIFT + M",   hl.dsp.workspace.move({ monitor = "+" }))
+hl.bind(mainMod .. " + SHIFT + M",   hl.dsp.workspace.move({ monitor = "+1" }))
 
 -- Jump to the urgent window
 hl.bind(mainMod .. " + X", hl.dsp.focus({ urgent_or_last = true }))
