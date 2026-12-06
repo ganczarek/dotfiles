@@ -44,7 +44,6 @@ AddPackage apparmor # Mandatory Access Control (MAC) using Linux Security Module
 AddPackage python-notify2 # Python interface to DBus notifications
 AddPackage tk # A windowing toolkit for use with tcl
 CopyFile /etc/apparmor/parser.conf
-CopyFile /etc/default/grub
 CopyFile /etc/tmpfiles.d/audit.conf
 
 # Fonts
