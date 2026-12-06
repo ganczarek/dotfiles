@@ -462,3 +462,9 @@ hl.window_rule({
   match = { class = "^com\\.microsoft\\.VSCode$" },
   no_auto_hdr = true,
 })
+-- Allows fullscreening Chromium without blackouts
+hl.window_rule({
+  name = "chromium-no-auto-hdr",
+  match = { class = "^(chromium|Chromium|chromium-browser|org\\.chromium\\.Chromium)$" },
+  no_auto_hdr = true,
+})
